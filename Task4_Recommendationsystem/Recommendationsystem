@@ -1,0 +1,52 @@
+# Simple Content-Based Recommendation System
+
+movies = [
+    {"name": "Inception", "Action": 1, "Romance": 0, "SciFi": 1},
+    {"name": "Interstellar", "Action": 1, "Romance": 0, "SciFi": 1},
+    {"name": "Titanic", "Action": 0, "Romance": 1, "SciFi": 0},
+    {"name": "Avatar", "Action": 1, "Romance": 0, "SciFi": 1},
+    {"name": "The Notebook", "Action": 0, "Romance": 1, "SciFi": 0},
+    {"name": "The Dark Knight", "Action": 1, "Romance": 0, "SciFi": 0}
+]
+
+
+def similarity(movie1, movie2):
+    score = 0
+    features = ["Action", "Romance", "SciFi"]
+
+    for f in features:
+        score += movie1[f] * movie2[f]
+
+    return score
+
+
+def recommend(movie_name):
+
+    selected_movie = None
+
+    for movie in movies:
+        if movie["name"].lower() == movie_name.lower():
+            selected_movie = movie
+            break
+
+    if selected_movie is None:
+        print("Movie not found.")
+        return
+
+    scores = []
+
+    for movie in movies:
+        if movie != selected_movie:
+            sim = similarity(selected_movie, movie)
+            scores.append((movie["name"], sim))
+
+    scores.sort(key=lambda x: x[1], reverse=True)
+
+    print("\nRecommended Movies:")
+    for movie in scores[:3]:
+        print(movie[0])
+
+
+# Run program
+user_movie = input("Enter a movie name: ")
+recommend(user_movie)
